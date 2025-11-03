@@ -47,3 +47,29 @@ export async function tambahData () {
         console.log(error)
     }
 }
+
+// fungsi untuk mengambil data siswa dari firestore
+export async function daftarSiswa () {
+    // refrensi ke daftar dokumen siswa
+    const refDokumen = collection(db, "siswa")
+    
+// melakukan permintaan atau query ke referensi dokumen 
+const kueri = query(refDokumen, orderBy("nama"))
+
+// menampung data cuplikan kueri
+const cuplikankueri= await getDocs(kueri)
+
+// tampung hasil kueri 
+let hasilKueri = []
+
+//loop cuplikan kueri, simpan ke variabel hasil kueri 
+cuplikankueri.forEach((dokumen)=> {
+    hasilKueri.push({
+        nama: dokumen.data().nama,
+        kelas: dokumen.data().kelas,
+    })
+})
+
+// kembalikan nilai daftar siswa kepemangil fungsi
+return hasilKueri
+}
